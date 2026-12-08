@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    @apply h-full;
+  }
+
+  body {
+    @apply bg-surface text-white antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Custom scrollbar for dark theme */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted;
+  }
+
+  /* Firefox scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #30363d #0f1117;
+  }
+}
+
+@layer components {
+  /* Markdown prose overrides — dark theme */
+  .prose-invert {
+    --tw-prose-body: #e6edf3;
+    --tw-prose-headings: #ffffff;
+    --tw-prose-lead: #8b949e;
+    --tw-prose-links: #58a6ff;
+    --tw-prose-bold: #ffffff;
+    --tw-prose-counters: #8b949e;
+    --tw-prose-bullets: #30363d;
+    --tw-prose-hr: #30363d;
+    --tw-prose-quotes: #8b949e;
+    --tw-prose-quote-borders: #30363d;
+    --tw-prose-captions: #8b949e;
+    --tw-prose-code: #58a6ff;
+    --tw-prose-pre-code: #e6edf3;
+    --tw-prose-pre-bg: #161b22;
+    --tw-prose-th-borders: #30363d;
+    --tw-prose-td-borders: #30363d;
+  }
+}

@@ -1,0 +1,159 @@
+﻿[
+  {
+    "question_id": 1,
+    "question": "What are the main types of machine learning?",
+    "category": "Fundamental ML concept",
+    "chunks_retrieved": 4,
+    "has_ocr_chunk": false,
+    "similarity_score": 0.525563,
+    "keywords_found": [
+      "supervised"
+    ],
+    "supported": false,
+    "failure_type": "Answer not sufficiently supported"
+  },
+  {
+    "question_id": 2,
+    "question": "What is a convolutional neural network and how does it work?",
+    "category": "Neural Network architecture",
+    "chunks_retrieved": 4,
+    "has_ocr_chunk": false,
+    "similarity_score": 0.765285,
+    "keywords_found": [
+      "CNN",
+      "filters",
+      "convolution",
+      "pattern"
+    ],
+    "supported": true,
+    "failure_type": null
+  },
+  {
+    "question_id": 3,
+    "question": "Explain the concept of Random Forest in machine learning.",
+    "category": "Ensemble methods",
+    "chunks_retrieved": 4,
+    "has_ocr_chunk": true,
+    "similarity_score": 0.673259,
+    "keywords_found": [
+      "Random Forest",
+      "bagging"
+    ],
+    "supported": true,
+    "failure_type": null
+  },
+  {
+    "question_id": 4,
+    "question": "What is the purpose of regression analysis?",
+    "category": "Statistical analysis",
+    "chunks_retrieved": 3,
+    "has_ocr_chunk": true,
+    "similarity_score": 0.48519,
+    "keywords_found": [
+      "regression"
+    ],
+    "supported": false,
+    "failure_type": "Answer not sufficiently supported"
+  },
+  {
+    "question_id": 5,
+    "question": "Describe the process of creating a bootstrapped dataset.",
+    "category": "Data sampling",
+    "chunks_retrieved": 4,
+    "has_ocr_chunk": true,
+    "similarity_score": 0.617798,
+    "keywords_found": [
+      "bootstrap",
+      "dataset",
+      "creating"
+    ],
+    "supported": true,
+    "failure_type": null
+  },
+  {
+    "question_id": 6,
+    "question": "What is the difference between supervised and unsupervised learning?",
+    "category": "Learning paradigms",
+    "chunks_retrieved": 4,
+    "has_ocr_chunk": false,
+    "similarity_score": 0.655902,
+    "keywords_found": [
+      "supervised",
+      "unsupervised"
+    ],
+    "supported": true,
+    "failure_type": null
+  },
+  {
+    "question_id": 7,
+    "question": "Explain how decision trees work for classification.",
+    "category": "Decision trees",
+    "chunks_retrieved": 4,
+    "has_ocr_chunk": false,
+    "similarity_score": 0.71648,
+    "keywords_found": [
+      "decision tree",
+      "split"
+    ],
+    "supported": false,
+    "failure_type": "Answer not sufficiently supported"
+  },
+  {
+    "question_id": 8,
+    "question": "What are the key steps in the machine learning pipeline?",
+    "category": "ML pipeline",
+    "chunks_retrieved": 0,
+    "has_ocr_chunk": false,
+    "similarity_score": null,
+    "keywords_found": [],
+    "supported": false,
+    "failure_type": "Exception: 'charmap' codec can't encode character '\\u25cf' in"
+  },
+  {
+    "question_id": 9,
+    "question": "How does backpropagation work in neural networks?",
+    "category": "Neural networks",
+    "chunks_retrieved": 4,
+    "has_ocr_chunk": false,
+    "similarity_score": 0.385087,
+    "keywords_found": [],
+    "supported": false,
+    "failure_type": "Answer not sufficiently supported"
+  },
+  {
+    "question_id": 10,
+    "question": "What is cross-validation and why is it important?",
+    "category": "Model evaluation",
+    "chunks_retrieved": 0,
+    "has_ocr_chunk": false,
+    "similarity_score": null,
+    "keywords_found": [],
+    "supported": false,
+    "failure_type": "Retrieval failed"
+  },
+  {
+    "question_id": 11,
+    "question": "Describe the structure and components of a convolutional layer.",
+    "category": "CNN components",
+    "chunks_retrieved": 4,
+    "has_ocr_chunk": false,
+    "similarity_score": 0.583953,
+    "keywords_found": [
+      "convolution",
+      "filter"
+    ],
+    "supported": true,
+    "failure_type": null
+  },
+  {
+    "question_id": 12,
+    "question": "What is the purpose of regularization in machine learning?",
+    "category": "Regularization",
+    "chunks_retrieved": 4,
+    "has_ocr_chunk": false,
+    "similarity_score": 0.355599,
+    "keywords_found": [],
+    "supported": false,
+    "failure_type": "Answer not sufficiently supported"
+  }
+]

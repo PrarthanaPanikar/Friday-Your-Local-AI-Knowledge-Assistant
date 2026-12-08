@@ -1,0 +1,14 @@
+﻿# Keep in sync with [project.dependencies] in pyproject.toml.
+# Preferred workflow is `uv sync`; this file is for `pip install -r requirements.txt`.
+langchain>=1.5.2
+langchain-core>=1.9.1
+langchain-community>=0.4.2
+langchain-text-splitters>=1.2.0
+pypdf>=7.2.0
+pymupdf>=2.2
+tqdm>=4.70.1
+python-docx>=1.2.0
+chromadb>=1.5.9
+sentence-transformers>=6.3.0
+# development / tests
+pytest>=9.2.0

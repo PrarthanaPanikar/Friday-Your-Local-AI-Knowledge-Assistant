@@ -1,0 +1,56 @@
+﻿FILE REORGANIZATION PROPOSAL
+=============================
+
+Current Path | Proposed Destination | Reason | Risk
+------|------|------|------
+ocr_eval_ingest.py | scripts/phase2_ocr_evaluation/ocr_eval_ingest.py | Group Phase 2 scripts | LOW
+ocr_eval_inspect_fixed.py | scripts/phase2_ocr_evaluation/ocr_eval_inspect_fixed.py | Group Phase 2 scripts | LOW
+ocr_eval_test_retrieval.py | scripts/phase2_ocr_evaluation/ocr_eval_test_retrieval.py | Group Phase 2 scripts | LOW
+ocr_phase2_inspect_quality.py | scripts/phase2_ocr_evaluation/ocr_phase2_inspect_quality.py | Group Phase 2 scripts | LOW
+ocr_phase2_test_questions.py | scripts/phase2_ocr_evaluation/ocr_phase2_test_questions.py | Group Phase 2 scripts | LOW
+ocr_phase2_test_results.json | scripts/phase2_ocr_evaluation/ocr_phase2_test_results.json | Keep test data with scripts | LOW
+ocr_phase3_verify_corrected.py | scripts/phase3_production_verify/ocr_phase3_verify_corrected.py | Production monitoring | LOW
+ocr_phase3_inspect_chunks.py | scripts/phase3_production_verify/ocr_phase3_inspect_chunks.py | Production monitoring | LOW
+ocr_phase3_debug_config.py | scripts/archives/phase3_debug/ocr_phase3_debug_config.py | Archive debug script | VERY LOW
+ocr_phase3_debug_ingestion.py | scripts/archives/phase3_debug/ocr_phase3_debug_ingestion.py | Archive debug script | VERY LOW
+ocr_eval_debug.py | scripts/archives/phase3_debug/ocr_eval_debug.py | Archive debug script | VERY LOW
+vector_store_backup_20261208_150730/ | backups/vector_store_backup_20261208_150730/ | Organize backups | MEDIUM (keep 2 weeks)
+vector_store_ocr_eval/ | DELETE or backups/archive/ | Superseded by production | LOW (safe to delete)
+
+NEVER COMMIT
+============
+.env
+.env.ocr_eval
+vector_store/
+vector_store_*/
+backups/
+.pytest_cache/
+.venv/
+__pycache__/
+
+ALWAYS COMMIT
+=============
+src/
+tests/
+pyproject.toml
+uv.lock
+requirements.txt
+.python-version
+README.md
+.gitignore
+
+RELATIVE PATH SAFETY
+====================
+Evaluation scripts use: Path(__file__).parent / "vector_store_ocr_eval"
+  â†’ Safe to move to scripts/ subfolder IF:
+    â€¢ Relative paths adjusted, OR
+    â€¢ Scripts moved WITH the target (e.g., move script + keep vector_store_ocr_eval at same level)
+  â†’ Currently safe anywhere in project root due to Path(__file__)
+
+Core code uses: Path(__file__).resolve().parents
+  â†’ Safe anywhere
+
+RAG_PROJECT_ROOT env var can override all paths
+  â†’ Deployment-safe
+
+STATUS: AWAITING APPROVAL TO REORGANIZE

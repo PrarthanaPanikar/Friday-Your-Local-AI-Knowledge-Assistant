@@ -1,0 +1,114 @@
+﻿REORGANIZATION MANIFEST â€” MOVED FILES
+=====================================
+
+This document lists all files that were moved during the
+Rag project reorganization (2026-12-08).
+
+MOVED TO docs/ (3 files)
+========================
+
+1. FILE_ORGANIZATION_AUDIT.md
+   From: Rag/FILE_ORGANIZATION_AUDIT.md
+   To:   Rag/docs/FILE_ORGANIZATION_AUDIT.md
+   Type: Audit documentation
+   Size: ~40 KB
+   Purpose: Detailed file organization analysis and categorization
+
+2. REORGANIZATION_TABLE.txt
+   From: Rag/REORGANIZATION_TABLE.txt
+   To:   Rag/docs/REORGANIZATION_TABLE.txt
+   Type: Reference table
+   Size: ~4 KB
+   Purpose: Quick reference for file reorganization plan
+
+3. REORGANIZATION_EXECUTED.md
+   From: (newly created)
+   To:   Rag/docs/REORGANIZATION_EXECUTED.md
+   Type: Execution report
+   Size: ~8 KB
+   Purpose: Document execution decisions and final structure
+
+KEPT AT ROOT (13 scripts - no move)
+===================================
+
+Reason: These scripts hardcode relative paths using Path(__file__).parent
+Moving them to subfolders would break path resolution for vector stores.
+
+Evaluation & Monitoring Scripts:
+  - ocr_eval_ingest.py
+  - ocr_eval_inspect.py
+  - ocr_eval_inspect_fixed.py
+  - ocr_eval_test_retrieval.py
+  - ocr_phase2_inspect_quality.py
+  - ocr_phase2_test_questions.py
+  - ocr_phase3_verify_corrected.py
+  - ocr_phase3_inspect_chunks.py
+
+Debug Scripts (archived in place):
+  - ocr_eval_debug.py
+  - ocr_phase3_debug_config.py
+  - ocr_phase3_debug_ingestion.py
+  - ocr_phase3_test_one_pdf.py
+
+Verification Script (created):
+  - verify_production.py
+
+UNCHANGED (40+ items)
+=====================
+
+Core Source:
+  - src/rag/* (11 Python modules)
+  - tests/* (12 test files + __init__.py)
+
+Data:
+  - data/pdf/ (5 PDF files)
+  - data/text_files/ (2 TXT files)
+  - data/processed/ingestion_manifest.json
+
+Vector Stores:
+  - vector_store/ (production: 11.8 MB, 872 chunks)
+  - vector_store_backup_20261208_150730/ (backup: 5.8 MB)
+  - vector_store_ocr_eval/ (evaluation: 1.1 MB)
+
+Configuration:
+  - .env (production settings with OCR enabled)
+  - .env.ocr_eval (evaluation settings)
+  - pyproject.toml
+  - uv.lock
+  - requirements.txt
+  - .python-version
+  - README.md
+  - .gitignore (UPDATED with new exclusion patterns)
+
+Generated:
+  - .venv/ (virtual environment)
+  - .pytest_cache/
+  - src/rag/__pycache__/
+  - tests/__pycache__/
+  - notebook/ (directory)
+
+GITIGNORE UPDATES
+=================
+
+Updated patterns (not moved, but modified):
+  - Added: vector_store_*/ (excludes backup and evaluation DBs)
+  - Added: backups/ (for future backup directory)
+  - Existing: .env, *.env, vector_store/*, __pycache__/, etc.
+
+Result: .gitignore now properly excludes all generated and local artifacts.
+
+TOTAL CHANGES
+=============
+
+Files moved:   3
+Files created: 2 (REORGANIZATION_EXECUTED.md, verify_production.py)
+Files deleted: 0
+Directories created: 1 (docs/)
+Files modified: 1 (.gitignore)
+
+---
+For detailed explanation of reorganization decisions, see:
+  â†’ docs/REORGANIZATION_EXECUTED.md
+
+For the original audit plan, see:
+  â†’ docs/FILE_ORGANIZATION_AUDIT.md

@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+*.whl
+
+# Virtual environments
+.venv/
+.venv*/
+venv/
+env/
+
+# uv
+uv.lock
+
+# Environment
+.env
+*.env
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node / frontend
+node_modules/
+dist/
+.cache/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+
+# ChromaDB / vector stores — do not commit large binary data
+# (the Rag/vector_store/ directory is already git-ignored inside Rag/)
+Friday/backend/vector_store/
+
+# Uploads
+Friday/backend/uploads/
+
+# Logs
+*.log

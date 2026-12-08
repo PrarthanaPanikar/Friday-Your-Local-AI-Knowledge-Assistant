@@ -1,0 +1,48 @@
+﻿[project]
+name = "rag"
+version = "0.1.0"
+description = "Modular, locally runnable RAG pipeline: ingestion, chunking, embeddings, ChromaDB retrieval and prompt preparation."
+readme = "README.md"
+authors = [
+    { name = "Prarthana Panikar", email = "prarthanapanikar@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    # --- already in the project (unchanged) ---
+    "langchain>=1.5.2",
+    "langchain-community>=0.4.2",
+    "langchain-core>=1.9.1",
+    "pymupdf>=2.2",
+    "pypdf>=7.2.0",
+    # --- added in Stage 1 (see README "Dependency explanation") ---
+    "langchain-text-splitters>=1.2.0",  # RecursiveCharacterTextSplitter (was only a transitive dependency)
+    "tqdm>=4.70.1",                     # progress bar used by DirectoryLoader
+    "python-docx>=1.2.0",               # DOCX ingestion
+    "chromadb>=1.5.9",                  # persistent vector database
+    "sentence-transformers>=6.3.0",     # local embedding models
+]
+
+[project.scripts]
+rag = "rag:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[project.optional-dependencies]
+ocr = [
+    "pytesseract>=0.3.10",
+    "Pillow>=10.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "slow: tests that download a model or read large PDFs (deselect with -m \"not slow\")",
+]

@@ -1,0 +1,38 @@
+# Virtual environments
+.venv/
+.venv*/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Generated data (rebuild with the ingestion command)
+vector_store/*
+!vector_store/.gitkeep
+vector_store_*/
+data/processed/*
+!data/processed/.gitkeep
+
+# Backups (do not commit; keep locally only)
+backups/
+
+# Model caches and secrets
+.cache/
+huggingface/
+.env
+*.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
